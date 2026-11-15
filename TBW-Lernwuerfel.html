@@ -217,27 +217,176 @@
   .roll-actions > button { width: 100%; }
 }
 
+/* The practice area leads, with filters alongside it on larger screens. */
+:root {
+  --bg: #f0f3e9;
+  --card: #fcfdf7;
+  --text: #17291f;
+  --muted: #465d50;
+  --accent: #24573c;
+  --border: #cdd8ca;
+  --soft: #e5eedf;
+  --done: #2e664b;
+  --page-glow: #e4ebd4;
+  --track: #e0e9dc;
+  --shadow: 0 12px 30px #162d2210;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111d18;
+    --card: #172820;
+    --text: #edf4eb;
+    --muted: #b4c9bc;
+    --accent: #c7eaa0;
+    --accent-text: #192f23;
+    --border: #3a5245;
+    --soft: #253e31;
+    --done: #9cdbad;
+    --page-glow: #203b2b;
+    --track: #284135;
+  }
+}
+
+.header {
+  border-top: 4px solid var(--accent);
+  padding-top: 20px;
+}
+
+.header h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  letter-spacing: -.065em;
+  margin-bottom: 0;
+}
+
+.mode-switch {
+  border: 0;
+  background: var(--soft);
+}
+
+.workspace {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.stage {
+  --text: #f5f8ef;
+  --muted: #d0e0d4;
+  --card: #284436;
+  --border: #688675;
+  --accent: #d5f4a7;
+  --accent-text: #1c3124;
+  --done: #d5f4a7;
+  gap: 12px;
+  min-height: 550px;
+  padding-block: 26px;
+  background: radial-gradient(ellipse at 50% 23%, #315a43, transparent 62%), #19372a;
+}
+
+.stage .eyebrow {
+  color: var(--accent);
+}
+
+.die-display {
+  display: grid;
+  place-items: center;
+  width: min(100%, 21rem);
+  min-height: 164px;
+  background:
+    radial-gradient(circle, #d5f4a721 1px, transparent 1.5px) center / 16px 16px,
+    radial-gradient(ellipse at center, #5d885b51, transparent 70%);
+}
+
+.die {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(145deg, #f4ffda 12%, #c2e697 75%);
+  border-color: #f4ffda;
+  box-shadow: 0 9px 0 #88b36d, 0 12px 0 #537d50, 0 24px 36px #0a1b13ad;
+}
+
+.pip {
+  background: #204333;
+  box-shadow: inset 0 1px 3px #0e2419;
+}
+
+.stage .result {
+  width: min(100%, 31rem);
+  border: 0;
+  background: #10291fb3;
+}
+
+.stage .result h2 {
+  font-size: clamp(1.45rem, 4vw, 2.4rem);
+}
+
+.stage .result p:empty {
+  display: none;
+}
+
+.stage .roll-actions .btn {
+  min-height: 44px;
+}
+
+.stage #poolCount {
+  border-radius: 50px;
+  background: #10291f;
+  padding: 3px 12px;
+}
+
+.selection .section-head h2,
+.library .section-head h2 {
+  font-size: 1.25rem;
+}
+
+.group-option {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.group-option:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.entry-list {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.entry-list li:not(.empty) {
+  padding: 10px 12px;
+}
+
+.entry-list li:nth-child(even) {
+  background: var(--soft);
+}
+
+@media (max-width: 740px) {
+  .workspace { grid-template-columns: 1fr; }
+  .stage { min-height: 0; }
+  .die-display { min-height: 148px; }
+}
+
 </style>
 
 
 </head>
 <body>
 <main>
-  <header class="header"><div><p class="eyebrow">TECHNISCHER BETRIEBSWIRT</p><h1>Dein Lernwürfel</h1><p class="subtitle">Weniger überlegen. Einfach anfangen.</p></div><span class="local-badge"><span aria-hidden="true">●</span> Lokal gespeichert</span></header>
+  <header class="header">
+    <div>
+      <p class="eyebrow">TECHNISCHER BETRIEBSWIRT</p>
+      <h1>TBW-Lernwürfel</h1>
+    </div>
+    <span class="local-badge">● Lokal gespeichert</span>
+  </header>
   <p id="storageWarning" class="notice error" role="alert" hidden></p>
   <p id="message" class="notice" role="status" hidden></p>
   <nav class="mode-switch" aria-label="Würfelmodus"><button id="modeTasks" aria-pressed="true">Übungsaufgaben</button><button id="modeExams" aria-pressed="false">Prüfungen</button></nav>
   <div class="workspace">
-    <section class="card selection" aria-labelledby="selectionTitle">
-      <div class="section-head"><h2 id="selectionTitle">Deine Themenfelder</h2><span class="count" id="selectionCount"></span></div>
-      <p class="hint">Wähle aus, was in den Würfeltopf kommt.</p>
-      <div class="text-actions"><button id="selectAll" class="text-btn">Alle auswählen</button><button id="selectNone" class="text-btn">Keine</button></div>
-      <div id="groups" class="group-options"></div>
-      <button id="manageGroups" class="btn full">Themen verwalten</button>
-    </section>
     <section class="card stage" aria-label="Würfel">
       <span class="eyebrow" id="stageMode">DEINE NÄCHSTE AUFGABE</span>
-      <div class="die" id="die" aria-hidden="true"></div>
+      <div class="die-display" aria-hidden="true"><div class="die" id="die"></div></div>
       <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
       <div class="roll-actions">
         <button class="btn primary roll-btn" id="roll" aria-describedby="poolCount">Jetzt würfeln</button>
@@ -247,6 +396,13 @@
       <p id="poolCount" class="hint"></p>
       <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
     </section>
+    <section class="card selection" aria-labelledby="selectionTitle">
+      <div class="section-head"><h2 id="selectionTitle">Deine Themenfelder</h2><span class="count" id="selectionCount"></span></div>
+      <p class="hint">Wähle aus, was in den Würfeltopf kommt.</p>
+      <div class="text-actions"><button id="selectAll" class="text-btn">Alle auswählen</button><button id="selectNone" class="text-btn">Keine</button></div>
+      <div id="groups" class="group-options"></div>
+      <button id="manageGroups" class="btn full">Themen verwalten</button>
+    </section>
   </div>
   <section class="card library" aria-labelledby="listTitle">
     <div class="section-head library-head"><div><h2 id="listTitle">Deine Aufgaben</h2><p id="listHint" class="hint">Einträge aus deinen ausgewählten Themenfeldern.</p></div><div class="actions"><button id="manageToggle" class="btn" aria-pressed="false">Liste bearbeiten</button><button id="addEntry" class="btn primary">+ Aufgabe hinzufügen</button></div></div>
@@ -254,7 +410,7 @@
     <ul id="list" class="entry-list"></ul>
     <button id="reset" class="text-btn reset-btn">Fortschritt dieses Modus zurücksetzen</button>
   </section>
-  <section class="backup card" aria-labelledby="backupTitle"><div><h2 id="backupTitle">Dein Lernstand. Zum Mitnehmen.</h2><p class="hint">Aufgaben, Prüfungen und Fortschritt als Datei sichern oder auf ein anderes Gerät übertragen.</p></div><div class="actions"><button id="export" class="btn">↓ Exportieren</button><button id="import" class="btn">↑ Importieren</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>
+  <section class="backup card" aria-labelledby="backupTitle"><div><h2 id="backupTitle">Lernstand sichern</h2><p class="hint">Aufgaben, Prüfungen und Fortschritt als Datei sichern oder auf ein anderes Gerät übertragen.</p></div><div class="actions"><button id="export" class="btn">↓ Exportieren</button><button id="import" class="btn">↑ Importieren</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>
   <footer>Alles bleibt in diesem Browser. Exportiere regelmäßig eine Sicherung.<br>Kein Konto · Kein Server · Dein Lerntempo</footer>
 </main>
 <dialog id="entryDialog" aria-labelledby="entryDialogTitle">

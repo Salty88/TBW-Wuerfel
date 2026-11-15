@@ -208,3 +208,153 @@
 @media (max-width: 400px) {
   .roll-actions > button { width: 100%; }
 }
+
+/* The practice area leads, with filters alongside it on larger screens. */
+:root {
+  --bg: #f0f3e9;
+  --card: #fcfdf7;
+  --text: #17291f;
+  --muted: #465d50;
+  --accent: #24573c;
+  --border: #cdd8ca;
+  --soft: #e5eedf;
+  --done: #2e664b;
+  --page-glow: #e4ebd4;
+  --track: #e0e9dc;
+  --shadow: 0 12px 30px #162d2210;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111d18;
+    --card: #172820;
+    --text: #edf4eb;
+    --muted: #b4c9bc;
+    --accent: #c7eaa0;
+    --accent-text: #192f23;
+    --border: #3a5245;
+    --soft: #253e31;
+    --done: #9cdbad;
+    --page-glow: #203b2b;
+    --track: #284135;
+  }
+}
+
+.header {
+  border-top: 4px solid var(--accent);
+  padding-top: 20px;
+}
+
+.header h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  letter-spacing: -.065em;
+  margin-bottom: 0;
+}
+
+.mode-switch {
+  border: 0;
+  background: var(--soft);
+}
+
+.workspace {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.stage {
+  --text: #f5f8ef;
+  --muted: #d0e0d4;
+  --card: #284436;
+  --border: #688675;
+  --accent: #d5f4a7;
+  --accent-text: #1c3124;
+  --done: #d5f4a7;
+  gap: 12px;
+  min-height: 550px;
+  padding-block: 26px;
+  background: radial-gradient(ellipse at 50% 23%, #315a43, transparent 62%), #19372a;
+}
+
+.stage .eyebrow {
+  color: var(--accent);
+}
+
+.die-display {
+  display: grid;
+  place-items: center;
+  width: min(100%, 21rem);
+  min-height: 164px;
+  background:
+    radial-gradient(circle, #d5f4a721 1px, transparent 1.5px) center / 16px 16px,
+    radial-gradient(ellipse at center, #5d885b51, transparent 70%);
+}
+
+.die {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(145deg, #f4ffda 12%, #c2e697 75%);
+  border-color: #f4ffda;
+  box-shadow: 0 9px 0 #88b36d, 0 12px 0 #537d50, 0 24px 36px #0a1b13ad;
+}
+
+.pip {
+  background: #204333;
+  box-shadow: inset 0 1px 3px #0e2419;
+}
+
+.stage .result {
+  width: min(100%, 31rem);
+  border: 0;
+  background: #10291fb3;
+}
+
+.stage .result h2 {
+  font-size: clamp(1.45rem, 4vw, 2.4rem);
+}
+
+.stage .result p:empty {
+  display: none;
+}
+
+.stage .roll-actions .btn {
+  min-height: 44px;
+}
+
+.stage #poolCount {
+  border-radius: 50px;
+  background: #10291f;
+  padding: 3px 12px;
+}
+
+.selection .section-head h2,
+.library .section-head h2 {
+  font-size: 1.25rem;
+}
+
+.group-option {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.group-option:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.entry-list {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.entry-list li:not(.empty) {
+  padding: 10px 12px;
+}
+
+.entry-list li:nth-child(even) {
+  background: var(--soft);
+}
+
+@media (max-width: 740px) {
+  .workspace { grid-template-columns: 1fr; }
+  .stage { min-height: 0; }
+  .die-display { min-height: 148px; }
+}

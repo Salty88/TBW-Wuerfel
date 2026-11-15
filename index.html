@@ -11,21 +11,20 @@
 </head>
 <body>
 <main>
-  <header class="header"><div><p class="eyebrow">TECHNISCHER BETRIEBSWIRT</p><h1>Dein Lernwürfel</h1><p class="subtitle">Weniger überlegen. Einfach anfangen.</p></div><span class="local-badge"><span aria-hidden="true">●</span> Lokal gespeichert</span></header>
+  <header class="header">
+    <div>
+      <p class="eyebrow">TECHNISCHER BETRIEBSWIRT</p>
+      <h1>TBW-Lernwürfel</h1>
+    </div>
+    <span class="local-badge">● Lokal gespeichert</span>
+  </header>
   <p id="storageWarning" class="notice error" role="alert" hidden></p>
   <p id="message" class="notice" role="status" hidden></p>
   <nav class="mode-switch" aria-label="Würfelmodus"><button id="modeTasks" aria-pressed="true">Übungsaufgaben</button><button id="modeExams" aria-pressed="false">Prüfungen</button></nav>
   <div class="workspace">
-    <section class="card selection" aria-labelledby="selectionTitle">
-      <div class="section-head"><h2 id="selectionTitle">Deine Themenfelder</h2><span class="count" id="selectionCount"></span></div>
-      <p class="hint">Wähle aus, was in den Würfeltopf kommt.</p>
-      <div class="text-actions"><button id="selectAll" class="text-btn">Alle auswählen</button><button id="selectNone" class="text-btn">Keine</button></div>
-      <div id="groups" class="group-options"></div>
-      <button id="manageGroups" class="btn full">Themen verwalten</button>
-    </section>
     <section class="card stage" aria-label="Würfel">
       <span class="eyebrow" id="stageMode">DEINE NÄCHSTE AUFGABE</span>
-      <div class="die" id="die" aria-hidden="true"></div>
+      <div class="die-display" aria-hidden="true"><div class="die" id="die"></div></div>
       <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
       <div class="roll-actions">
         <button class="btn primary roll-btn" id="roll" aria-describedby="poolCount">Jetzt würfeln</button>
@@ -35,6 +34,13 @@
       <p id="poolCount" class="hint"></p>
       <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
     </section>
+    <section class="card selection" aria-labelledby="selectionTitle">
+      <div class="section-head"><h2 id="selectionTitle">Deine Themenfelder</h2><span class="count" id="selectionCount"></span></div>
+      <p class="hint">Wähle aus, was in den Würfeltopf kommt.</p>
+      <div class="text-actions"><button id="selectAll" class="text-btn">Alle auswählen</button><button id="selectNone" class="text-btn">Keine</button></div>
+      <div id="groups" class="group-options"></div>
+      <button id="manageGroups" class="btn full">Themen verwalten</button>
+    </section>
   </div>
   <section class="card library" aria-labelledby="listTitle">
     <div class="section-head library-head"><div><h2 id="listTitle">Deine Aufgaben</h2><p id="listHint" class="hint">Einträge aus deinen ausgewählten Themenfeldern.</p></div><div class="actions"><button id="manageToggle" class="btn" aria-pressed="false">Liste bearbeiten</button><button id="addEntry" class="btn primary">+ Aufgabe hinzufügen</button></div></div>
@@ -42,7 +48,7 @@
     <ul id="list" class="entry-list"></ul>
     <button id="reset" class="text-btn reset-btn">Fortschritt dieses Modus zurücksetzen</button>
   </section>
-  <section class="backup card" aria-labelledby="backupTitle"><div><h2 id="backupTitle">Dein Lernstand. Zum Mitnehmen.</h2><p class="hint">Aufgaben, Prüfungen und Fortschritt als Datei sichern oder auf ein anderes Gerät übertragen.</p></div><div class="actions"><button id="export" class="btn">↓ Exportieren</button><button id="import" class="btn">↑ Importieren</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>
+  <section class="backup card" aria-labelledby="backupTitle"><div><h2 id="backupTitle">Lernstand sichern</h2><p class="hint">Aufgaben, Prüfungen und Fortschritt als Datei sichern oder auf ein anderes Gerät übertragen.</p></div><div class="actions"><button id="export" class="btn">↓ Exportieren</button><button id="import" class="btn">↑ Importieren</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>
   <footer>Alles bleibt in diesem Browser. Exportiere regelmäßig eine Sicherung.<br>Kein Konto · Kein Server · Dein Lerntempo</footer>
 </main>
 <dialog id="entryDialog" aria-labelledby="entryDialogTitle">
