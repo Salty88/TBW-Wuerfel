@@ -474,6 +474,75 @@
 [data-view="kreislaufmarkt"] .die { border-radius: 0; }
 [data-view="kreislaufmarkt"] .result h2 { font-family: ui-monospace, monospace; }
 
+/* The selected palette carries through to filters, lists and dialogs. */
+:root[data-view="fabrikhalle"] {
+  --bg: light-dark(#e3e4e5, #171a1e);
+  --card: light-dark(#f5f5f2, #24282d);
+  --text: light-dark(#202830, #f2f0ea);
+  --muted: light-dark(#43505a, #c8c6bf);
+  --accent: light-dark(#754617, #ffc269);
+  --accent-text: light-dark(#fff, #291a0b);
+  --soft: light-dark(#ebe0d2, #433529);
+  --border: light-dark(#aeb4b8, #555c62);
+  --page-glow: light-dark(#eddbbf, #38312b);
+}
+
+:root[data-view="kaufhaus"] {
+  --bg: light-dark(#eee2c8, #251e28);
+  --card: light-dark(#fff8e7, #392d3d);
+  --text: light-dark(#30253a, #fff0dc);
+  --muted: light-dark(#5d4c61, #e0cce4);
+  --accent: light-dark(#643f64, #ebbdde);
+  --accent-text: light-dark(#fff, #351a32);
+  --soft: light-dark(#f3e3ea, #524055);
+  --border: light-dark(#c9aaa7, #77647d);
+  --page-glow: light-dark(#eac7b5, #50314c);
+}
+[data-view="kaufhaus"] h1 { font-family: Georgia, serif; }
+
+:root[data-view="marktstand"] {
+  --bg: light-dark(#fce5d6, #2d1d27);
+  --card: light-dark(#fff7ee, #422b3c);
+  --text: light-dark(#472039, #fff3ed);
+  --muted: light-dark(#694555, #ead0db);
+  --accent: light-dark(#81394f, #ffc3a8);
+  --accent-text: light-dark(#fff, #422039);
+  --soft: light-dark(#f8d7c6, #57374a);
+  --border: light-dark(#d4a5a0, #876075);
+  --page-glow: light-dark(#ffc9a6, #613849);
+}
+
+:root[data-view="smarte-fabrik"] {
+  --bg: light-dark(#e4ebfc, #13192f);
+  --card: light-dark(#f6f8ff, #202a46);
+  --text: light-dark(#172344, #f2f5ff);
+  --muted: light-dark(#43547a, #c4d0ef);
+  --accent: light-dark(#303e96, #b6c5ff);
+  --accent-text: light-dark(#fff, #17214b);
+  --soft: light-dark(#dce4ff, #303e68);
+  --border: light-dark(#bac8e8, #53648d);
+  --page-glow: light-dark(#c5d4ff, #273a69);
+}
+
+:root[data-view="kreislaufmarkt"] {
+  --bg: light-dark(#efe2fa, #22132f);
+  --card: light-dark(#fcf5ff, #31203e);
+  --text: light-dark(#321c47, #fbf0ff);
+  --muted: light-dark(#654778, #dfc9eb);
+  --accent: light-dark(#692e90, #79ffe1);
+  --accent-text: light-dark(#fff, #201432);
+  --soft: light-dark(#ebd7fa, #493056);
+  --border: light-dark(#cdb2df, #705085);
+  --page-glow: light-dark(#e4c6fa, #4c2f63);
+}
+[data-view="kreislaufmarkt"] h1 { font-family: ui-monospace, monospace; }
+
+.header-controls select {
+  border-color: var(--accent);
+  background: var(--card);
+  min-height: 44px;
+}
+
 </style>
 
 
