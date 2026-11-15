@@ -27,10 +27,13 @@
       <span class="eyebrow" id="stageMode">DEINE NÄCHSTE AUFGABE</span>
       <div class="die" id="die" aria-hidden="true"></div>
       <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
-      <button class="btn primary roll-btn" id="roll">Jetzt würfeln</button>
-      <button class="btn success" id="markDone" hidden>✓ Als erledigt markieren</button>
-      <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
+      <div class="roll-actions">
+        <button class="btn primary roll-btn" id="roll" aria-describedby="poolCount">Jetzt würfeln</button>
+        <button class="btn primary roll-btn" id="doneAndNext" aria-describedby="poolCount" hidden>✓ Erledigt &amp; weiter</button>
+        <button class="btn success" id="markDone" hidden>✓ Als erledigt markieren</button>
+      </div>
       <p id="poolCount" class="hint"></p>
+      <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
     </section>
   </div>
   <section class="card library" aria-labelledby="listTitle">

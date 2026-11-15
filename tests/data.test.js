@@ -9,17 +9,17 @@ globalThis.runDataTests = function () {
     let s = D.editGroup(initial(), 'exams', {id:'vwl', name:'VWL'});
     return D.editEntry(s, 'exams', {id:'exam1', groupId:'vwl', term:'Frühjahr', year:'2024', note:''});
   };
-  test('Migration erhält alle 70 Aufgaben und den alten Fortschritt', () => {
-    const s = initial(); equal(s.collections.tasks.entries.length,70); equal(s.collections.tasks.groups.length,11);
+  test('Migration erhält alle 105 Aufgaben und den alten Fortschritt', () => {
+    const s = initial(); equal(s.collections.tasks.entries.length,105); equal(s.collections.tasks.groups.length,12);
     equal(s.collections.exams.entries,[]); equal(s.collections.tasks.done.length,1);
     equal(D.getCandidates(s,'tasks').some(e=>e.title==='DBR-1'),false);
   });
   test('Migration ignoriert unpassende Altdaten',()=>equal(D.createInitialState({}).collections.tasks.done,[]));
   test('Ohne ausgewählte Themen ist der Würfeltopf leer',()=>{ const s=initial();s.collections.tasks.selected=[];equal(D.getCandidates(s,'tasks'),[]); });
-  test('Mehrfachauswahl begrenzt den Würfeltopf auf zwei Themen',()=>{ const s=initial();s.collections.tasks.selected=s.collections.tasks.groups.slice(0,2).map(g=>g.id);equal(D.getCandidates(s,'tasks').length,19); });
-  test('Erledigte lassen sich pro Modus wieder einschließen',()=>{const s=initial();s.collections.tasks.skipDone=false;equal(D.getCandidates(s,'tasks').length,70);});
+  test('Mehrfachauswahl begrenzt den Würfeltopf auf zwei Themen',()=>{ const s=initial();s.collections.tasks.selected=s.collections.tasks.groups.slice(0,2).map(g=>g.id);equal(D.getCandidates(s,'tasks').length,35); });
+  test('Erledigte lassen sich pro Modus wieder einschließen',()=>{const s=initial();s.collections.tasks.skipDone=false;equal(D.getCandidates(s,'tasks').length,105);});
   test('Prüfung trägt Fach, Termin und Jahr in der Anzeige',()=>{const s=examState();equal(D.entryLabel(s,'exams',s.collections.exams.entries[0]),'VWL – Frühjahr 2024');});
-  test('Prüfungsfortschritt verändert Aufgaben nicht',()=>{ const s=D.setDone(examState(),'exams','exam1',true);equal(D.getCandidates(s,'exams'),[]);equal(D.getCandidates(s,'tasks').length,69); });
+  test('Prüfungsfortschritt verändert Aufgaben nicht',()=>{ const s=D.setDone(examState(),'exams','exam1',true);equal(D.getCandidates(s,'exams'),[]);equal(D.getCandidates(s,'tasks').length,104); });
   test('Umbenennen erhält Aufgaben-ID und Fortschritt',()=>{
     const s=initial(), e=s.collections.tasks.entries[0];const next=D.editEntry(s,'tasks',{...e,title:'Neue Bezeichnung'});
     equal(next.collections.tasks.done,s.collections.tasks.done);equal(next.collections.tasks.entries[0].title,'Neue Bezeichnung');equal(s.collections.tasks.entries[0].title,'DBR-1');

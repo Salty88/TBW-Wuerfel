@@ -178,6 +178,45 @@
 @media(max-width:400px){.group-options{grid-template-columns:1fr}.actions .btn{padding:8px 10px;font-size:.8rem}dialog{padding:20px}.input-action{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 
+.stage {
+  gap: 14px;
+  background: radial-gradient(ellipse at 50% 16%, #3e5a9e, transparent 60%), #17264d;
+}
+
+.stage .result {
+  width: min(100%, 29rem);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #111f44b3;
+}
+
+.stage #resultGroup {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.roll-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.roll-actions .roll-btn {
+  padding-inline: 20px;
+}
+
+.stage #poolCount {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .roll-actions > button { width: 100%; }
+}
+
 </style>
 
 
@@ -200,10 +239,13 @@
       <span class="eyebrow" id="stageMode">DEINE NÄCHSTE AUFGABE</span>
       <div class="die" id="die" aria-hidden="true"></div>
       <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
-      <button class="btn primary roll-btn" id="roll">Jetzt würfeln</button>
-      <button class="btn success" id="markDone" hidden>✓ Als erledigt markieren</button>
-      <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
+      <div class="roll-actions">
+        <button class="btn primary roll-btn" id="roll" aria-describedby="poolCount">Jetzt würfeln</button>
+        <button class="btn primary roll-btn" id="doneAndNext" aria-describedby="poolCount" hidden>✓ Erledigt &amp; weiter</button>
+        <button class="btn success" id="markDone" hidden>✓ Als erledigt markieren</button>
+      </div>
       <p id="poolCount" class="hint"></p>
+      <label class="skip-label"><input type="checkbox" id="skipDone" checked> Erledigte nicht mehr würfeln</label>
     </section>
   </div>
   <section class="card library" aria-labelledby="listTitle">
@@ -240,13 +282,591 @@
     for(const char of value) {const point=char.codePointAt(0);size+=point>0xffff?4:point>0x7ff?3:point>0x7f?2:1;}
     return size;
   }
-  const DEFAULTS = [
-    ['Deckungsbeitragsrechnung','DBR',10], ['Plankostenrechnung','PKR',10],
-    ['Gemeinkostenzuschlagsrechnung','GKZ',6], ['Maschinenstundensatzrechnung','MSZ',10],
-    ['Bilanzansatz','BilAn',3], ['Lagerbestandsrechnung','MBLBR',7], ['Bedarfsrechnung','BR',3],
-    ['Kapazitätswirtschaft','KW',3], ['Außenfinanzierung','AF',5],
-    ['Kostenvergleichsrechnung','KVR',5], ['Dynamische Investitionsrechnung','DIR',8]
-  ];
+  const START_CATALOG = {
+    "tasks": {
+      "groups": [
+        {
+          "id": "topic-DBR",
+          "name": "Deckungsbeitragsrechnung"
+        },
+        {
+          "id": "topic-PKR",
+          "name": "Plankostenrechnung"
+        },
+        {
+          "id": "topic-GKZ",
+          "name": "Gemeinkostenzuschlagsrechnung"
+        },
+        {
+          "id": "topic-MSZ",
+          "name": "Maschinenstundensatzrechnung"
+        },
+        {
+          "id": "topic-BilAn",
+          "name": "Bilanzansatz"
+        },
+        {
+          "id": "topic-MBLBR",
+          "name": "Lagerbestandsrechnung"
+        },
+        {
+          "id": "topic-BR",
+          "name": "Bedarfsrechnung"
+        },
+        {
+          "id": "topic-KW",
+          "name": "Kapazitätswirtschaft"
+        },
+        {
+          "id": "topic-AF",
+          "name": "Außenfinanzierung"
+        },
+        {
+          "id": "topic-KVR",
+          "name": "Kostenvergleichsrechnung"
+        },
+        {
+          "id": "topic-DIR",
+          "name": "Dynamische Investitionsrechnung"
+        },
+        {
+          "id": "id-490983d5-11a6-425c-bf75-d65fd688c143",
+          "name": "Liste der Schande"
+        }
+      ],
+      "entries": [
+        {
+          "id": "task-DBR-1",
+          "groupId": "topic-DBR",
+          "title": "DBR-1"
+        },
+        {
+          "id": "task-DBR-2",
+          "groupId": "topic-DBR",
+          "title": "DBR-2"
+        },
+        {
+          "id": "task-DBR-3",
+          "groupId": "topic-DBR",
+          "title": "DBR-3"
+        },
+        {
+          "id": "task-DBR-4",
+          "groupId": "topic-DBR",
+          "title": "DBR-4"
+        },
+        {
+          "id": "task-DBR-5",
+          "groupId": "topic-DBR",
+          "title": "DBR-5"
+        },
+        {
+          "id": "task-DBR-6",
+          "groupId": "topic-DBR",
+          "title": "DBR-6"
+        },
+        {
+          "id": "task-DBR-7",
+          "groupId": "topic-DBR",
+          "title": "DBR-7"
+        },
+        {
+          "id": "task-DBR-8",
+          "groupId": "topic-DBR",
+          "title": "DBR-8"
+        },
+        {
+          "id": "task-DBR-9",
+          "groupId": "topic-DBR",
+          "title": "DBR-9"
+        },
+        {
+          "id": "task-DBR-10",
+          "groupId": "topic-DBR",
+          "title": "DBR-10"
+        },
+        {
+          "id": "task-PKR-1",
+          "groupId": "topic-PKR",
+          "title": "PKR-1"
+        },
+        {
+          "id": "task-PKR-2",
+          "groupId": "topic-PKR",
+          "title": "PKR-2"
+        },
+        {
+          "id": "task-PKR-3",
+          "groupId": "topic-PKR",
+          "title": "PKR-3"
+        },
+        {
+          "id": "task-PKR-4",
+          "groupId": "topic-PKR",
+          "title": "PKR-4"
+        },
+        {
+          "id": "task-PKR-5",
+          "groupId": "topic-PKR",
+          "title": "PKR-5"
+        },
+        {
+          "id": "task-PKR-6",
+          "groupId": "topic-PKR",
+          "title": "PKR-6"
+        },
+        {
+          "id": "task-PKR-7",
+          "groupId": "topic-PKR",
+          "title": "PKR-7"
+        },
+        {
+          "id": "task-PKR-8",
+          "groupId": "topic-PKR",
+          "title": "PKR-8"
+        },
+        {
+          "id": "task-PKR-9",
+          "groupId": "topic-PKR",
+          "title": "PKR-9"
+        },
+        {
+          "id": "task-PKR-10",
+          "groupId": "topic-PKR",
+          "title": "PKR-10"
+        },
+        {
+          "id": "task-GKZ-1",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-1"
+        },
+        {
+          "id": "task-GKZ-2",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-2"
+        },
+        {
+          "id": "task-GKZ-3",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-3"
+        },
+        {
+          "id": "task-GKZ-4",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-4"
+        },
+        {
+          "id": "task-GKZ-5",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-5"
+        },
+        {
+          "id": "task-GKZ-6",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-6"
+        },
+        {
+          "id": "task-MSZ-1",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-1"
+        },
+        {
+          "id": "task-MSZ-2",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-2"
+        },
+        {
+          "id": "task-MSZ-3",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-3"
+        },
+        {
+          "id": "task-MSZ-4",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-4"
+        },
+        {
+          "id": "task-MSZ-5",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-5"
+        },
+        {
+          "id": "task-MSZ-6",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-6"
+        },
+        {
+          "id": "task-MSZ-7",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-7"
+        },
+        {
+          "id": "task-MSZ-8",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-8"
+        },
+        {
+          "id": "task-MSZ-9",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-9"
+        },
+        {
+          "id": "task-MSZ-10",
+          "groupId": "topic-MSZ",
+          "title": "MSZ-10"
+        },
+        {
+          "id": "task-BilAn-1",
+          "groupId": "topic-BilAn",
+          "title": "BilAn-1"
+        },
+        {
+          "id": "task-BilAn-2",
+          "groupId": "topic-BilAn",
+          "title": "BilAn-2"
+        },
+        {
+          "id": "task-BilAn-3",
+          "groupId": "topic-BilAn",
+          "title": "BilAn-3"
+        },
+        {
+          "id": "task-MBLBR-1",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-1"
+        },
+        {
+          "id": "task-MBLBR-2",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-2"
+        },
+        {
+          "id": "task-MBLBR-3",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-3"
+        },
+        {
+          "id": "task-MBLBR-4",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-4"
+        },
+        {
+          "id": "task-MBLBR-5",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-5"
+        },
+        {
+          "id": "task-MBLBR-6",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-6"
+        },
+        {
+          "id": "task-MBLBR-7",
+          "groupId": "topic-MBLBR",
+          "title": "MBLBR-7"
+        },
+        {
+          "id": "task-BR-1",
+          "groupId": "topic-BR",
+          "title": "BR-1"
+        },
+        {
+          "id": "task-BR-2",
+          "groupId": "topic-BR",
+          "title": "BR-2"
+        },
+        {
+          "id": "task-BR-3",
+          "groupId": "topic-BR",
+          "title": "BR-3"
+        },
+        {
+          "id": "task-KW-1",
+          "groupId": "topic-KW",
+          "title": "KW-1"
+        },
+        {
+          "id": "task-KW-2",
+          "groupId": "topic-KW",
+          "title": "KW-2"
+        },
+        {
+          "id": "task-KW-3",
+          "groupId": "topic-KW",
+          "title": "KW-3"
+        },
+        {
+          "id": "task-AF-1",
+          "groupId": "topic-AF",
+          "title": "AF-1"
+        },
+        {
+          "id": "task-AF-2",
+          "groupId": "topic-AF",
+          "title": "AF-2"
+        },
+        {
+          "id": "task-AF-3",
+          "groupId": "topic-AF",
+          "title": "AF-3"
+        },
+        {
+          "id": "task-AF-4",
+          "groupId": "topic-AF",
+          "title": "AF-4"
+        },
+        {
+          "id": "task-AF-5",
+          "groupId": "topic-AF",
+          "title": "AF-5"
+        },
+        {
+          "id": "task-KVR-1",
+          "groupId": "topic-KVR",
+          "title": "KVR-1"
+        },
+        {
+          "id": "task-KVR-2",
+          "groupId": "topic-KVR",
+          "title": "KVR-2"
+        },
+        {
+          "id": "task-KVR-3",
+          "groupId": "topic-KVR",
+          "title": "KVR-3"
+        },
+        {
+          "id": "task-KVR-4",
+          "groupId": "topic-KVR",
+          "title": "KVR-4"
+        },
+        {
+          "id": "task-KVR-5",
+          "groupId": "topic-KVR",
+          "title": "KVR-5"
+        },
+        {
+          "id": "task-DIR-1",
+          "groupId": "topic-DIR",
+          "title": "DIR-1"
+        },
+        {
+          "id": "task-DIR-2",
+          "groupId": "topic-DIR",
+          "title": "DIR-2"
+        },
+        {
+          "id": "task-DIR-3",
+          "groupId": "topic-DIR",
+          "title": "DIR-3"
+        },
+        {
+          "id": "task-DIR-4",
+          "groupId": "topic-DIR",
+          "title": "DIR-4"
+        },
+        {
+          "id": "task-DIR-5",
+          "groupId": "topic-DIR",
+          "title": "DIR-5"
+        },
+        {
+          "id": "task-DIR-6",
+          "groupId": "topic-DIR",
+          "title": "DIR-6"
+        },
+        {
+          "id": "task-DIR-7",
+          "groupId": "topic-DIR",
+          "title": "DIR-7"
+        },
+        {
+          "id": "task-DIR-8",
+          "groupId": "topic-DIR",
+          "title": "DIR-8"
+        },
+        {
+          "id": "id-9f2620f1-3f2a-4291-8d41-9496bee18a33",
+          "groupId": "topic-DBR",
+          "title": "DBR-11"
+        },
+        {
+          "id": "id-632432fa-7dc2-42c2-9d3b-d31233507f6a",
+          "groupId": "topic-DBR",
+          "title": "DBR-12"
+        },
+        {
+          "id": "id-eb2f0756-ed54-4348-8788-d9d366ee9ad3",
+          "groupId": "topic-DBR",
+          "title": "DBR-13"
+        },
+        {
+          "id": "id-2ecf40d2-f1f5-4e04-901c-238f42e7273d",
+          "groupId": "topic-DBR",
+          "title": "DBR-14"
+        },
+        {
+          "id": "id-9030bf82-6fdc-45f7-bc05-4a6fabb11199",
+          "groupId": "topic-DBR",
+          "title": "DBR-15"
+        },
+        {
+          "id": "id-d38de6ab-79f2-4fe0-a6d4-6772772de9f8",
+          "groupId": "topic-DBR",
+          "title": "DBR-16"
+        },
+        {
+          "id": "id-bcd8db94-a2b7-4f54-80b0-6286188af2b5",
+          "groupId": "topic-DBR",
+          "title": "DBR-17"
+        },
+        {
+          "id": "id-0ad1fff2-1dc8-48ff-8e4e-00bbd7867e23",
+          "groupId": "topic-DBR",
+          "title": "DBR-18"
+        },
+        {
+          "id": "id-fcab6374-9e74-4c8b-9b7e-7db462d38f6d",
+          "groupId": "topic-PKR",
+          "title": "PKR-11"
+        },
+        {
+          "id": "id-525fb0d7-17e9-4ed0-883b-4a9e992cf945",
+          "groupId": "topic-PKR",
+          "title": "PKR-12"
+        },
+        {
+          "id": "id-dbf7d33d-3e6c-49a9-8d32-55a77bed5787",
+          "groupId": "topic-PKR",
+          "title": "PKR 13"
+        },
+        {
+          "id": "id-87ed7cd6-ca5e-4091-b9f3-ae2d41d1086b",
+          "groupId": "topic-PKR",
+          "title": "PKR-14"
+        },
+        {
+          "id": "id-c5a3d786-02d8-4eec-89d1-2085084587ef",
+          "groupId": "topic-PKR",
+          "title": "PKR-15"
+        },
+        {
+          "id": "id-54c3292d-47f7-4513-b07c-a23778ccad23",
+          "groupId": "topic-PKR",
+          "title": "PKR-16"
+        },
+        {
+          "id": "id-39804d15-b029-442c-838e-8d97fd1cee87",
+          "groupId": "topic-PKR",
+          "title": "PKR-17"
+        },
+        {
+          "id": "id-0e0d8590-57ff-4139-880a-4fd0641dc97e",
+          "groupId": "topic-PKR",
+          "title": "PKR-18"
+        },
+        {
+          "id": "id-0d61bf7c-5e95-43f8-b5b1-f0b8076f6d00",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-7"
+        },
+        {
+          "id": "id-ca9ded47-a9c6-4aa0-a345-8c7b2a7fb443",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-8"
+        },
+        {
+          "id": "id-21aeb1df-f4af-42ef-b0f4-803e76dda4a3",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-9"
+        },
+        {
+          "id": "id-cd6a0376-7e22-40e8-a09a-69523819eadc",
+          "groupId": "topic-GKZ",
+          "title": "GKZ-10"
+        },
+        {
+          "id": "id-94e34767-ddb9-43e6-9403-a98e3afdf8d7",
+          "groupId": "topic-AF",
+          "title": "AF-6"
+        },
+        {
+          "id": "id-541c9074-ce5b-411c-ad58-63556602fe5f",
+          "groupId": "topic-AF",
+          "title": "AF-7"
+        },
+        {
+          "id": "id-d0f4dfb5-1862-4a69-b1f2-b318ab151fa3",
+          "groupId": "topic-AF",
+          "title": "AF-8"
+        },
+        {
+          "id": "id-8eaefe74-82f1-4f4a-be8d-09c5dc43c4ca",
+          "groupId": "topic-AF",
+          "title": "AF-9"
+        },
+        {
+          "id": "id-cac143ef-a66b-497e-8b0e-b0df1b0e2bc3",
+          "groupId": "topic-AF",
+          "title": "AF-10"
+        },
+        {
+          "id": "id-13059999-5b92-4a5a-a8df-c8504dfae912",
+          "groupId": "topic-AF",
+          "title": "AF-11"
+        },
+        {
+          "id": "id-7cf393d2-b4c1-4770-9ec7-451d75df43c1",
+          "groupId": "topic-AF",
+          "title": "AF-12"
+        },
+        {
+          "id": "id-47b8b4bb-cf3d-4d21-92c0-5b9e33e20266",
+          "groupId": "topic-AF",
+          "title": "AF-13"
+        },
+        {
+          "id": "id-4eb50faf-8566-4dc7-a6f7-29d14cb60100",
+          "groupId": "topic-AF",
+          "title": "AF-14"
+        },
+        {
+          "id": "id-fd2d9aca-648e-4954-a13e-c85fb836dc4c",
+          "groupId": "topic-AF",
+          "title": "AF-15"
+        },
+        {
+          "id": "id-0ad41f9e-7ce2-4880-a1b3-13335d7f2c62",
+          "groupId": "topic-AF",
+          "title": "AF-16"
+        },
+        {
+          "id": "id-a82682df-9af1-4cef-a2ee-6543ecb8b023",
+          "groupId": "topic-AF",
+          "title": "AF-17"
+        },
+        {
+          "id": "id-75328650-dc59-45b5-83f4-376b65340ac6",
+          "groupId": "topic-AF",
+          "title": "AF-18"
+        },
+        {
+          "id": "id-cfdd7d31-6b3f-41ee-ac8a-5ef69f02884b",
+          "groupId": "topic-AF",
+          "title": "AF-19"
+        },
+        {
+          "id": "id-c7548c3e-366d-497c-9199-3ba928ed27e7",
+          "groupId": "topic-AF",
+          "title": "AF-20"
+        }
+      ]
+    },
+    "exams": {
+      "groups": [],
+      "entries": []
+    }
+  };
   const fail = message => { throw new Error(message); };
   const clone = value => JSON.parse(JSON.stringify(value));
   const normalized = value => value.trim().toLocaleLowerCase('de');
@@ -308,13 +928,16 @@
     const empty = () => ({groups:[],entries:[],selected:[],done:[],skipDone:true});
     const s = {format:'tbw-wuerfel',version:1,mode:'tasks',collections:{tasks:empty(),exams:empty()}};
     const old = new Set(Array.isArray(legacyDone) ? legacyDone.filter(x=>typeof x==='string') : []);
-    const c = s.collections.tasks;
-    for (const [name,short,count] of DEFAULTS) {
-      const groupId = `topic-${short}`; c.groups.push({id:groupId,name}); c.selected.push(groupId);
-      for (let i=1;i<=count;i++) {
-        const title=`${short}-${i}`, entryId=`task-${title}`;
-        c.entries.push({id:entryId,groupId,title}); if(old.has(`${name}|${title}`)) c.done.push(entryId);
-      }
+    for (const mode of MODES) {
+      const {groups, entries} = clone(START_CATALOG[mode]);
+      const names = new Map(groups.map(group => [group.id, group.name]));
+      s.collections[mode] = {
+        groups,
+        entries,
+        selected: groups.map(group => group.id),
+        done: mode === 'tasks' ? entries.filter(entry => old.has(names.get(entry.groupId) + '|' + entry.title)).map(entry => entry.id) : [],
+        skipDone: true
+      };
     }
     return validateState(s);
   }
@@ -372,25 +995,21 @@
   'use strict';
   const D=globalThis.TBW, $=id=>document.getElementById(id), STORE='tbw-wuerfel-v1', LEGACY='aufgaben-wuerfel-erledigt';
   const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-  const SAYINGS=[
-  "Leider Schade, hätte ja schöner sein können",
-  "Wenn du das blickst, dann blickst du immer noch nicht den Lagerbestand.",
-  "Glückwunsch, du hast gewonnen. Die Aufgabe hat trotzdem keine Lust auf dich.",
-  "Tja, so ist das Leben. Und die Aufgabe",
-  "Schicksal entschieden, Ausreden gestrichen",
-  "Der Würfel lügt nicht, auch wenn du es dir anders gewünscht hättest",
-  "Keine Sorge, schlimmer geht's noch",
-  "Das war's, mehr Glück hattest du nicht verdient",
-  "Willkommen in der Realität, Abteilung Fertigung",
-  "Nicht meine Schuld, frag den Würfel",
-  "Überraschung. Keine gute",
-  "Hättste halt besser gewürfelt.",
-  "Es hätte schlimmer kommen können. Ist es aber nicht",
-  "Zufall nennt man das. Pech wäre das falsche Wort. Oder doch nicht.",
-  "Du wolltest Abwechslung, hier ist sie.",
-  "Kein Backup-Plan, nur diese Aufgabe.",
-  "Egal wie Scheiße du bist! Die IHK ist schlimmer",
-];
+  const SAYINGS = [
+    'Der Würfel hat entschieden. Der Lösungsweg gehört dir.',
+    'Rechenweg vor Ergebnis. Die Punkte zählen mit.',
+    'Erst den Auftrag lesen, dann den Taschenrechner wecken.',
+    'Der Würfel hat geliefert. Jetzt bist du dran.',
+    'Einmal tief durchatmen. Dann die gegebenen Werte sortieren.',
+    'Dein Taschenrechner freut sich über klare Anweisungen.',
+    'Heute Übung, morgen Routine.',
+    'Einheiten im Blick behalten. Die retten manchmal den ganzen Ansatz.',
+    'Wenn der Anfang hakt, skizziere erst den Lösungsweg.',
+    'Der Würfel hat gewählt. Dein erster Schritt reicht fürs Anfangen.',
+    'Auch kleine Rechenschritte bringen dich ans Ziel.',
+    'Plan, Rechnung, Plausibilitätscheck. Los geht’s.'
+  ];
+  let lastSaying = null;
   let state, storageBlocked=false, manage=false, current=null, last={tasks:null,exams:null}, rolling=null, pendingImport=null, confirmAction=null;
   const copy=s=>JSON.parse(JSON.stringify(s));
   const c=()=>state.collections[state.mode];
@@ -455,6 +1074,7 @@
       !c().selected.length?'Wähle mindestens ein Themenfeld oder Fach aus.':
       !D.getCandidates(state,state.mode).length?'Keine offenen Einträge verfügbar. Passe die Auswahl an oder schließe Erledigte ein.':'Dein nächster Lernschritt ist nur einen Wurf entfernt.';
     $('markDone').hidden=true;
+    $('doneAndNext').hidden=true;
   }
   function renderGroups() {
     const collection=c(),selected=new Set(collection.selected),done=new Set(collection.done),container=$('groups');container.replaceChildren();
@@ -499,23 +1119,36 @@
     $('manageToggle').textContent=manage?'Bearbeitung beenden':'Liste bearbeiten';$('manageToggle').setAttribute('aria-pressed',String(manage));
     $('listHint').textContent=manage?'Alle Einträge – unabhängig von deiner Würfelauswahl.':'Einträge aus deinen ausgewählten Themenfeldern oder Fächern.';
     $('skipDone').checked=c().skipDone;
-    const count=D.getCandidates(state,state.mode).length;$('poolCount').textContent=`${count} ${count===1?'Eintrag':'Einträge'} im Würfeltopf`;
+    const count=D.getCandidates(state,state.mode).length;
+    const selected = new Set(c().selected);
+    const done = new Set(c().done);
+    const open = c().entries.filter(entry => selected.has(entry.groupId) && !done.has(entry.id)).length;
+    $('poolCount').textContent = c().skipDone ? `${open} offen` : `${open} offen · ${count} im Würfeltopf`;
     $('roll').disabled=count===0||rolling!==null;$('addEntry').disabled=c().groups.length===0;
     $('selectAll').disabled=!c().groups.length;$('selectNone').disabled=!c().groups.length;
     renderGroups();renderList();
     if(current) {
       const entry=c().entries.find(e=>e.id===current);
-      if(entry) {$('resultTitle').textContent=D.entryLabel(state,state.mode,entry);$('resultGroup').textContent=c().groups.find(g=>g.id===entry.groupId).name;$('markDone').hidden=c().done.includes(entry.id);}
+      if(entry) {$('resultTitle').textContent=D.entryLabel(state,state.mode,entry);$('resultGroup').textContent=c().groups.find(g=>g.id===entry.groupId).name;$('markDone').hidden=c().done.includes(entry.id);$('doneAndNext').hidden=$('markDone').hidden || open<2;}
       else {current=null;resetResult();}
     } else resetResult();
   }
-  function roll() {
-    const mode=state.mode,target=D.choose(D.getCandidates(state,mode),last[mode]);if(!target||rolling!==null)return;
-    current=null;$('markDone').hidden=true;$('roll').disabled=true;$('die').classList.add('rolling');
+  function roll({focusNext = false} = {}) {
+    const mode = state.mode;
+    const candidates = D.getCandidates(state,mode);
+    const done = new Set(c().done);
+    const pool = focusNext ? candidates.filter(entry => !done.has(entry.id)) : candidates;
+    const target = D.choose(pool,last[mode]);
+    if (!target || rolling !== null) return;
+    current=null;$('markDone').hidden=true;$('doneAndNext').hidden=true;$('roll').disabled=true;$('die').classList.add('rolling');
     $('resultGroup').textContent='Das Los entscheidet …';$('resultTitle').textContent='';$('resultHint').textContent='';
     const finish=()=>{
       cancelRoll();eyes(1+Math.floor(Math.random()*6));current=target.id;last[mode]=target.id;
-      render();$('resultHint').textContent=SAYINGS[Math.floor(Math.random()*SAYINGS.length)];
+      render();
+      const sayings = SAYINGS.filter(saying => saying !== lastSaying);
+      lastSaying = sayings[Math.floor(Math.random()*sayings.length)];
+      $('resultHint').textContent = lastSaying;
+      if (focusNext && document.activeElement === document.body) ($('doneAndNext').hidden ? $('roll') : $('doneAndNext')).focus();
     };
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
     const start=Date.now();rolling=setInterval(()=>{eyes(1+Math.floor(Math.random()*6));if(Date.now()-start>=1100)finish();},80);
@@ -571,8 +1204,13 @@
     if(state.mode===mode)return;const next=copy(state);next.mode=mode;manage=false;commit(next);
   };
   $('selectAll').onclick=()=>update(c=>{c.selected=c.groups.map(g=>g.id);});$('selectNone').onclick=()=>update(c=>{c.selected=[];});
-  $('skipDone').onchange=e=>update(c=>{c.skipDone=e.target.checked;});$('roll').onclick=roll;
+  $('skipDone').onchange=e=>update(c=>{c.skipDone=e.target.checked;});$('roll').onclick=()=>roll();
   $('markDone').onclick=()=>{if(current){commit(D.setDone(state,state.mode,current,true),{keepResult:true});notify('Erledigt! Ein Lernschritt mehr geschafft.');}};
+  $('doneAndNext').onclick = () => {
+    if (!current || $('doneAndNext').hidden) return;
+    commit(D.setDone(state,state.mode,current,true));
+    roll({focusNext:true});
+  };
   $('manageToggle').onclick=()=>{manage=!manage;renderList();render();};$('addEntry').onclick=()=>openEntry();
   $('manageGroups').onclick=()=>{resetGroupForm();renderGroupManager();showDialog('groupsDialog');};
   $('cancelGroupEdit').onclick=resetGroupForm;

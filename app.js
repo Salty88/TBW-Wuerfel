@@ -2,25 +2,21 @@
   'use strict';
   const D=globalThis.TBW, $=id=>document.getElementById(id), STORE='tbw-wuerfel-v1', LEGACY='aufgaben-wuerfel-erledigt';
   const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-  const SAYINGS=[
-  "Leider Schade, hätte ja schöner sein können",
-  "Wenn du das blickst, dann blickst du immer noch nicht den Lagerbestand.",
-  "Glückwunsch, du hast gewonnen. Die Aufgabe hat trotzdem keine Lust auf dich.",
-  "Tja, so ist das Leben. Und die Aufgabe",
-  "Schicksal entschieden, Ausreden gestrichen",
-  "Der Würfel lügt nicht, auch wenn du es dir anders gewünscht hättest",
-  "Keine Sorge, schlimmer geht's noch",
-  "Das war's, mehr Glück hattest du nicht verdient",
-  "Willkommen in der Realität, Abteilung Fertigung",
-  "Nicht meine Schuld, frag den Würfel",
-  "Überraschung. Keine gute",
-  "Hättste halt besser gewürfelt.",
-  "Es hätte schlimmer kommen können. Ist es aber nicht",
-  "Zufall nennt man das. Pech wäre das falsche Wort. Oder doch nicht.",
-  "Du wolltest Abwechslung, hier ist sie.",
-  "Kein Backup-Plan, nur diese Aufgabe.",
-  "Egal wie Scheiße du bist! Die IHK ist schlimmer",
-];
+  const SAYINGS = [
+    'Der Würfel hat entschieden. Der Lösungsweg gehört dir.',
+    'Rechenweg vor Ergebnis. Die Punkte zählen mit.',
+    'Erst den Auftrag lesen, dann den Taschenrechner wecken.',
+    'Der Würfel hat geliefert. Jetzt bist du dran.',
+    'Einmal tief durchatmen. Dann die gegebenen Werte sortieren.',
+    'Dein Taschenrechner freut sich über klare Anweisungen.',
+    'Heute Übung, morgen Routine.',
+    'Einheiten im Blick behalten. Die retten manchmal den ganzen Ansatz.',
+    'Wenn der Anfang hakt, skizziere erst den Lösungsweg.',
+    'Der Würfel hat gewählt. Dein erster Schritt reicht fürs Anfangen.',
+    'Auch kleine Rechenschritte bringen dich ans Ziel.',
+    'Plan, Rechnung, Plausibilitätscheck. Los geht’s.'
+  ];
+  let lastSaying = null;
   let state, storageBlocked=false, manage=false, current=null, last={tasks:null,exams:null}, rolling=null, pendingImport=null, confirmAction=null;
   const copy=s=>JSON.parse(JSON.stringify(s));
   const c=()=>state.collections[state.mode];
@@ -85,6 +81,7 @@
       !c().selected.length?'Wähle mindestens ein Themenfeld oder Fach aus.':
       !D.getCandidates(state,state.mode).length?'Keine offenen Einträge verfügbar. Passe die Auswahl an oder schließe Erledigte ein.':'Dein nächster Lernschritt ist nur einen Wurf entfernt.';
     $('markDone').hidden=true;
+    $('doneAndNext').hidden=true;
   }
   function renderGroups() {
     const collection=c(),selected=new Set(collection.selected),done=new Set(collection.done),container=$('groups');container.replaceChildren();
@@ -129,23 +126,36 @@
     $('manageToggle').textContent=manage?'Bearbeitung beenden':'Liste bearbeiten';$('manageToggle').setAttribute('aria-pressed',String(manage));
     $('listHint').textContent=manage?'Alle Einträge – unabhängig von deiner Würfelauswahl.':'Einträge aus deinen ausgewählten Themenfeldern oder Fächern.';
     $('skipDone').checked=c().skipDone;
-    const count=D.getCandidates(state,state.mode).length;$('poolCount').textContent=`${count} ${count===1?'Eintrag':'Einträge'} im Würfeltopf`;
+    const count=D.getCandidates(state,state.mode).length;
+    const selected = new Set(c().selected);
+    const done = new Set(c().done);
+    const open = c().entries.filter(entry => selected.has(entry.groupId) && !done.has(entry.id)).length;
+    $('poolCount').textContent = c().skipDone ? `${open} offen` : `${open} offen · ${count} im Würfeltopf`;
     $('roll').disabled=count===0||rolling!==null;$('addEntry').disabled=c().groups.length===0;
     $('selectAll').disabled=!c().groups.length;$('selectNone').disabled=!c().groups.length;
     renderGroups();renderList();
     if(current) {
       const entry=c().entries.find(e=>e.id===current);
-      if(entry) {$('resultTitle').textContent=D.entryLabel(state,state.mode,entry);$('resultGroup').textContent=c().groups.find(g=>g.id===entry.groupId).name;$('markDone').hidden=c().done.includes(entry.id);}
+      if(entry) {$('resultTitle').textContent=D.entryLabel(state,state.mode,entry);$('resultGroup').textContent=c().groups.find(g=>g.id===entry.groupId).name;$('markDone').hidden=c().done.includes(entry.id);$('doneAndNext').hidden=$('markDone').hidden || open<2;}
       else {current=null;resetResult();}
     } else resetResult();
   }
-  function roll() {
-    const mode=state.mode,target=D.choose(D.getCandidates(state,mode),last[mode]);if(!target||rolling!==null)return;
-    current=null;$('markDone').hidden=true;$('roll').disabled=true;$('die').classList.add('rolling');
+  function roll({focusNext = false} = {}) {
+    const mode = state.mode;
+    const candidates = D.getCandidates(state,mode);
+    const done = new Set(c().done);
+    const pool = focusNext ? candidates.filter(entry => !done.has(entry.id)) : candidates;
+    const target = D.choose(pool,last[mode]);
+    if (!target || rolling !== null) return;
+    current=null;$('markDone').hidden=true;$('doneAndNext').hidden=true;$('roll').disabled=true;$('die').classList.add('rolling');
     $('resultGroup').textContent='Das Los entscheidet …';$('resultTitle').textContent='';$('resultHint').textContent='';
     const finish=()=>{
       cancelRoll();eyes(1+Math.floor(Math.random()*6));current=target.id;last[mode]=target.id;
-      render();$('resultHint').textContent=SAYINGS[Math.floor(Math.random()*SAYINGS.length)];
+      render();
+      const sayings = SAYINGS.filter(saying => saying !== lastSaying);
+      lastSaying = sayings[Math.floor(Math.random()*sayings.length)];
+      $('resultHint').textContent = lastSaying;
+      if (focusNext && document.activeElement === document.body) ($('doneAndNext').hidden ? $('roll') : $('doneAndNext')).focus();
     };
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
     const start=Date.now();rolling=setInterval(()=>{eyes(1+Math.floor(Math.random()*6));if(Date.now()-start>=1100)finish();},80);
@@ -201,8 +211,13 @@
     if(state.mode===mode)return;const next=copy(state);next.mode=mode;manage=false;commit(next);
   };
   $('selectAll').onclick=()=>update(c=>{c.selected=c.groups.map(g=>g.id);});$('selectNone').onclick=()=>update(c=>{c.selected=[];});
-  $('skipDone').onchange=e=>update(c=>{c.skipDone=e.target.checked;});$('roll').onclick=roll;
+  $('skipDone').onchange=e=>update(c=>{c.skipDone=e.target.checked;});$('roll').onclick=()=>roll();
   $('markDone').onclick=()=>{if(current){commit(D.setDone(state,state.mode,current,true),{keepResult:true});notify('Erledigt! Ein Lernschritt mehr geschafft.');}};
+  $('doneAndNext').onclick = () => {
+    if (!current || $('doneAndNext').hidden) return;
+    commit(D.setDone(state,state.mode,current,true));
+    roll({focusNext:true});
+  };
   $('manageToggle').onclick=()=>{manage=!manage;renderList();render();};$('addEntry').onclick=()=>openEntry();
   $('manageGroups').onclick=()=>{resetGroupForm();renderGroupManager();showDialog('groupsDialog');};
   $('cancelGroupEdit').onclick=resetGroupForm;

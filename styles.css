@@ -169,3 +169,42 @@
 @media(max-width:740px){main{padding:24px 16px}.header{align-items:flex-start}.workspace{grid-template-columns:1fr}.stage{grid-row:1;min-height:420px}.group-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}.library-head{flex-direction:column}.backup{flex-direction:column;align-items:flex-start}.card{padding:20px}.entry-list li{flex-wrap:wrap}.entry-label{min-width:min(180px,100%)}.row-actions{margin-left:auto}.group-list li{flex-wrap:wrap}.form-row{gap:10px}.selection{order:2}}
 @media(max-width:400px){.group-options{grid-template-columns:1fr}.actions .btn{padding:8px 10px;font-size:.8rem}dialog{padding:20px}.input-action{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
+.stage {
+  gap: 14px;
+  background: radial-gradient(ellipse at 50% 16%, #3e5a9e, transparent 60%), #17264d;
+}
+
+.stage .result {
+  width: min(100%, 29rem);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #111f44b3;
+}
+
+.stage #resultGroup {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.roll-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.roll-actions .roll-btn {
+  padding-inline: 20px;
+}
+
+.stage #poolCount {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .roll-actions > button { width: 100%; }
+}

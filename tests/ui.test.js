@@ -82,7 +82,7 @@ globalThis.runUITests = async function (frame, report) {
     localStorage.setItem('tbw-wuerfel-v1','{beschaedigt');await reload();assert(!doc().getElementById('storageWarning').hidden,'Warnung fehlt');click('selectNone');
     assert(localStorage.getItem('tbw-wuerfel-v1')==='{beschaedigt','Beschädigte Daten still überschrieben');
     await loadFile(TBW.exportState(TBW.createInitialState()));click('importConsent');click('confirmImport');
-    assert(doc().getElementById('storageWarning').hidden,'Speicherwarnung bleibt nach Wiederherstellung');assert(JSON.parse(localStorage.getItem('tbw-wuerfel-v1')).collections.tasks.entries.length===70,'Wiederherstellung fehlt');
+    assert(doc().getElementById('storageWarning').hidden,'Speicherwarnung bleibt nach Wiederherstellung');assert(JSON.parse(localStorage.getItem('tbw-wuerfel-v1')).collections.tasks.entries.length===105,'Wiederherstellung fehlt');
   });
   return results;
 };

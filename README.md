@@ -16,7 +16,7 @@ Danach `http://127.0.0.1:8765/` öffnen.
 
 ## Aufgaben verwalten
 
-Die ursprünglichen 70 Aufgaben in elf Themenfeldern sind bereits enthalten. Über **Themen verwalten** kannst du Themen hinzufügen oder umbenennen. Über **Aufgabe hinzufügen** erstellst du Aufgaben und ordnest sie einem Thema zu. **Liste bearbeiten** zeigt alle Einträge, auch aus nicht ausgewählten Themen, und bietet Bearbeiten und Löschen an. Umbenennen und Neuzuordnen erhalten den Erledigt-Status. Es werden Bezeichnungen verwaltet, keine Aufgabentexte oder PDF-Dateien.
+105 Aufgaben in zwölf Themenfeldern sind bereits enthalten. Über **Themen verwalten** kannst du Themen hinzufügen oder umbenennen. Über **Aufgabe hinzufügen** erstellst du Aufgaben und ordnest sie einem Thema zu. **Liste bearbeiten** zeigt alle Einträge, auch aus nicht ausgewählten Themen, und bietet Bearbeiten und Löschen an. Umbenennen und Neuzuordnen erhalten den Erledigt-Status. Es werden Bezeichnungen verwaltet, keine Aufgabentexte oder PDF-Dateien.
 
 ## Prüfungen verwalten
 
@@ -28,6 +28,8 @@ Die ursprünglichen 70 Aufgaben in elf Themenfeldern sind bereits enthalten. Üb
 Prüfungsfächer sind unabhängig von den bisherigen Aufgabenthemen. Der Bereich beginnt bewusst leer. Termine können frei benannt werden, etwa „Nachprüfung“. Doppelte Fächer und identische Einträge werden verhindert. Ein Fach/Thema kann nur gelöscht werden, wenn keine Einträge mehr zugeordnet sind.
 
 ## Würfeln und Fortschritt
+
+**Erledigt & weiter** hakt den aktuellen Eintrag ab und würfelt den nächsten offenen Eintrag aus der Auswahl. Der aktualisierte Startbestand gilt für neue Browserprofile. Bereits gespeicherte Lernstände werden beim Öffnen geladen.
 
 - Die Häkchen bestimmen, welche Themen oder Prüfungsfächer im Würfeltopf sind. Mehrfachauswahl, „Alle auswählen“ und „Keine“ werden unterstützt.
 - Ohne Auswahl oder verfügbare Einträge ist Würfeln deaktiviert.
