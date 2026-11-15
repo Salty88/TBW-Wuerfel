@@ -16,6 +16,35 @@
     'Auch kleine Rechenschritte bringen dich ans Ziel.',
     'Plan, Rechnung, Plausibilitätscheck. Los geht’s.'
   ];
+  const CASES = {
+    'fabrikhalle': [
+      ['Industrie', 'Losgröße wählen', 'Eine Fabrik produziert auf Lager. Wie wirken sich größere Lose auf Rüstkosten und Lagerbestand aus?', 'Die Maschine ist gerüstet. Dein Lösungsweg hoffentlich auch.'],
+      ['Industrie', 'Eigenfertigung oder Zukauf', 'Ein Zulieferer bietet ein Bauteil günstiger an. Welche Kosten und Risiken gehören in den Vergleich?', 'Das Angebot sieht gut aus. Der Haken hat sich nur noch nicht vorgestellt.']
+    ],
+    'kaufhaus': [
+      ['Konsumgüter · Verkauf', 'Saisonware abverkaufen', 'Der Sommer ist vorbei, das Lager ist voll. Wie würdest du Preisnachlass und Marge abwägen?', 'Der Sommer ist vorbei. Die Restbestände haben den Kalender offenbar ignoriert.'],
+      ['Angebot und Nachfrage', 'Knappes Angebot', 'Ein Lieferausfall verknappt ein beliebtes Produkt. Was passiert bei gleichbleibender Nachfrage mit Preis und Absatzmenge?', 'Das Regal ist leer. Die Begründung sollte es nicht sein.']
+    ],
+    'servicetheke': [
+      ['Dienstleistung', 'Wartezeit senken', 'Ein Reparaturservice hat montags zu viele Aufträge. Wie würdest du Kapazitäten und Termine besser abstimmen?', 'Die Warteschlange hat Geduld bewiesen. Jetzt darfst du sie verkürzen.'],
+      ['Dienstleistung · Verkauf', 'Servicepaket kalkulieren', 'Ein Betrieb will eine Wartungspauschale anbieten. Welche Kosten und welches Leistungsversprechen gehören in das Angebot?', '„Wird schon passen“ ist noch kein Preismodell.']
+    ],
+    'marktstand': [
+      ['Konsumgüter · Angebot und Nachfrage', 'Nachfrage abschätzen', 'Ein Händler erhöht den Preis. Welche Informationen brauchst du, um die Wirkung auf Absatz und Umsatz abzuschätzen?', 'Der Preis ist gestiegen. Ob der Umsatz mitkommt, darfst du begründen.'],
+      ['Verkauf · Marktrealisierung', 'Testverkauf auswerten', 'Ein neuer Snack wird vier Wochen in zwei Filialen getestet. Welche Ergebnisse würden für einen breiteren Vertrieb sprechen?', 'Zwei Filialen sind ein Test. Die Weltherrschaft kommt später.']
+    ],
+    'smarte-fabrik': [
+      ['Industrie · Dienstleistung', 'Wartung vorausschauend planen', 'Sensoren melden ein erhöhtes Ausfallrisiko. Wann lohnt sich eine geplante Wartung gegenüber einem möglichen Stillstand?', 'Die Sensoren haben ihren Teil erledigt. Delegieren wird jetzt schwierig.'],
+      ['Industrie · Marktrealisierung', 'Automatisierung im Pilotbetrieb', 'Eine flexible Fertigung soll Kleinserien wirtschaftlich machen. Mit welchen Kriterien bewertest du den Pilotbetrieb?', 'Der Roboter kann vieles. Den Business Case hat er dir überlassen.']
+    ],
+    'kreislaufmarkt': [
+      ['Konsumgüter · Marktrealisierung', 'Mehrwegsystem testen', 'Ein Hersteller plant wiederbefüllbare Verpackungen. Wie würdest du Rücklauf, Nachfrage und Wirtschaftlichkeit testen?', 'Die Verpackung kommt vielleicht zurück. Deine Ausrede hoffentlich nicht.'],
+      ['Verkauf · Angebot und Nachfrage', 'Gebrauchtmarkt einschätzen', 'Ein Anbieter verkauft aufgearbeitete Geräte. Wie könnten Preis, Garantie und Vertrauen die Nachfrage beeinflussen?', 'Das Produkt bekommt eine zweite Chance. Dein erster Ansatz darf ruhig gut sein.']
+    ]
+  };
+  const VIEW_KEY = "tbw-view";
+  const DEFAULT_VIEW = "servicetheke";
+  let lastCase = {};
   let lastSaying = null;
   let state, storageBlocked=false, manage=false, current=null, last={tasks:null,exams:null}, rolling=null, pendingImport=null, confirmAction=null;
   const copy=s=>JSON.parse(JSON.stringify(s));
@@ -76,6 +105,7 @@
   function confirm(title,text,action) { $('confirmTitle').textContent=title;$('confirmText').textContent=text;confirmAction=action;showDialog('confirmDialog');$('confirmCancel').focus(); }
   function eyes(n) {[...$('die').children].forEach((p,i)=>p.classList.toggle('on',PIPS[n].includes(i)));}
   function resetResult() {
+    $('casePrompt').hidden = true;
     $('resultGroup').textContent='';$('resultTitle').textContent='Bereit für die nächste Runde?';
     $('resultHint').textContent=!c().groups.length?`Lege zuerst ein ${groupNoun()} und eine ${noun()} an.`:
       !c().selected.length?'Wähle mindestens ein Themenfeld oder Fach aus.':
@@ -131,6 +161,8 @@
     const done = new Set(c().done);
     const open = c().entries.filter(entry => selected.has(entry.groupId) && !done.has(entry.id)).length;
     $('poolCount').textContent = c().skipDone ? `${open} offen` : `${open} offen · ${count} im Würfeltopf`;
+    $('rollCase').disabled = rolling !== null;
+    $('casePrompt').hidden = true;
     $('roll').disabled=count===0||rolling!==null;$('addEntry').disabled=c().groups.length===0;
     $('selectAll').disabled=!c().groups.length;$('selectNone').disabled=!c().groups.length;
     renderGroups();renderList();
@@ -140,17 +172,37 @@
       else {current=null;resetResult();}
     } else resetResult();
   }
-  function roll({focusNext = false} = {}) {
+  function roll({focusNext = false, practiceCase = false} = {}) {
     const mode = state.mode;
     const candidates = D.getCandidates(state,mode);
     const done = new Set(c().done);
     const pool = focusNext ? candidates.filter(entry => !done.has(entry.id)) : candidates;
-    const target = D.choose(pool,last[mode]);
+    const view = $('viewSelect').value;
+    const cases = CASES[view];
+    const caseIndex = lastCase[view] === undefined ? Math.floor(Math.random()*cases.length) : (lastCase[view]+1)%cases.length;
+    const target = practiceCase ? cases[caseIndex] : D.choose(pool,last[mode]);
     if (!target || rolling !== null) return;
     current=null;$('markDone').hidden=true;$('doneAndNext').hidden=true;$('roll').disabled=true;$('die').classList.add('rolling');
+    $('rollCase').disabled = true;
+    $('casePrompt').hidden = true;
     $('resultGroup').textContent='Das Los entscheidet …';$('resultTitle').textContent='';$('resultHint').textContent='';
     const finish=()=>{
-      cancelRoll();eyes(1+Math.floor(Math.random()*6));current=target.id;last[mode]=target.id;
+      cancelRoll();
+      eyes(1+Math.floor(Math.random()*6));
+      if (practiceCase) {
+        lastCase[view] = caseIndex;
+        render();
+        $('stageMode').textContent = 'FALLAUFGABE';
+        const [topic,title,task,line] = target;
+        $('resultGroup').textContent = topic;
+        $('resultTitle').textContent = title;
+        $('casePrompt').textContent = task;
+        $('casePrompt').hidden = false;
+        $('resultHint').textContent = line;
+        if (document.activeElement === document.body) $('rollCase').focus();
+        return;
+      }
+      current=target.id;last[mode]=target.id;
       render();
       const sayings = SAYINGS.filter(saying => saying !== lastSaying);
       lastSaying = sayings[Math.floor(Math.random()*sayings.length)];
@@ -237,5 +289,20 @@
   $('importDialog').addEventListener('close',()=>{if(!$('importDialog').open)pendingImport=null;});
   for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>closeDialog(b.dataset.close);
   window.addEventListener('beforeunload',()=>cancelRoll());
+  const viewSelect = $('viewSelect');
+  function applyView(view) {
+    viewSelect.value = view;
+    document.documentElement.dataset.view = view;
+  }
+  let savedView;
+  try { savedView = localStorage.getItem(VIEW_KEY); } catch {}
+  applyView(Object.hasOwn(CASES,savedView) ? savedView : DEFAULT_VIEW);
+  viewSelect.onchange = () => {
+    applyView(viewSelect.value);
+    try { localStorage.setItem(VIEW_KEY,viewSelect.value); } catch {}
+    if (rolling !== null) cancelRoll();
+    if (!$('casePrompt').hidden || $('rollCase').disabled) render();
+  };
+  $('rollCase').onclick = () => roll({practiceCase:true});
   load();render();
 })();

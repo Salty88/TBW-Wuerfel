@@ -16,7 +16,24 @@
       <p class="eyebrow">TECHNISCHER BETRIEBSWIRT</p>
       <h1>TBW-Lernwürfel</h1>
     </div>
-    <span class="local-badge">● Lokal gespeichert</span>
+    <div class="header-controls">
+      <span class="local-badge">● Lokal gespeichert</span>
+      <label for="viewSelect">Ansicht</label>
+      <select id="viewSelect">
+        <optgroup label="Vergangenheit">
+          <option value="fabrikhalle">Fabrikhalle</option>
+          <option value="kaufhaus">Kaufhaus</option>
+        </optgroup>
+        <optgroup label="Gegenwart">
+          <option value="servicetheke" selected>Servicetheke</option>
+          <option value="marktstand">Marktstand</option>
+        </optgroup>
+        <optgroup label="Zukunft">
+          <option value="smarte-fabrik">Smarte Fabrik</option>
+          <option value="kreislaufmarkt">Kreislaufmarkt</option>
+        </optgroup>
+      </select>
+    </div>
   </header>
   <p id="storageWarning" class="notice error" role="alert" hidden></p>
   <p id="message" class="notice" role="status" hidden></p>
@@ -25,10 +42,11 @@
     <section class="card stage" aria-label="Würfel">
       <span class="eyebrow" id="stageMode">DEINE NÄCHSTE AUFGABE</span>
       <div class="die-display" aria-hidden="true"><div class="die" id="die"></div></div>
-      <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
+      <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><p class="hint" id="resultGroup"></p><h2 id="resultTitle">Bereit für die nächste Runde?</h2><p id="casePrompt" hidden></p><p class="hint" id="resultHint">Dein nächster Lernschritt ist nur einen Wurf entfernt.</p></div>
       <div class="roll-actions">
         <button class="btn primary roll-btn" id="roll" aria-describedby="poolCount">Jetzt würfeln</button>
         <button class="btn primary roll-btn" id="doneAndNext" aria-describedby="poolCount" hidden>✓ Erledigt &amp; weiter</button>
+        <button class="btn" id="rollCase">Fall würfeln</button>
         <button class="btn success" id="markDone" hidden>✓ Als erledigt markieren</button>
       </div>
       <p id="poolCount" class="hint"></p>

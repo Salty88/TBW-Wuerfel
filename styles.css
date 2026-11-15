@@ -358,3 +358,110 @@
   .stage { min-height: 0; }
   .die-display { min-height: 148px; }
 }
+
+.header-controls {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.header-controls label {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.stage {
+  --stage-bg: #19372a;
+  --stage-glow: #315a43;
+  --die-fill: #d5f4a7;
+  --die-depth: #739e61;
+  --pip-fill: #204333;
+  background: radial-gradient(ellipse at 50% 23%, var(--stage-glow), transparent 65%), var(--stage-bg);
+}
+
+.stage .die {
+  border-color: var(--die-fill);
+  background: var(--die-fill);
+  box-shadow: 0 8px var(--die-depth), 0 18px 24px #0006;
+}
+
+.stage .pip { background: var(--pip-fill); }
+.stage .result, .stage #poolCount { background: #0004; }
+.stage #casePrompt { color: var(--text); }
+.stage #resultHint { font-style: italic; }
+
+[data-view="fabrikhalle"] .stage {
+  --stage-bg: #262a2d;
+  --stage-glow: #52585c;
+  --accent: #ffc269;
+  --die-fill: #ffc269;
+  --die-depth: #a56f35;
+  --pip-fill: #302318;
+  border-radius: 6px;
+}
+[data-view="fabrikhalle"] .die { border-radius: 6px; }
+
+[data-view="kaufhaus"] .stage {
+  --stage-bg: #efe2c6;
+  --stage-glow: #fff6e1;
+  --text: #282f38;
+  --muted: #4d4250;
+  --accent: #49405d;
+  --accent-text: #fff7e7;
+  --card: #f9edd7;
+  --border: #886b61;
+  --done: #365040;
+  --die-fill: #49405d;
+  --die-depth: #322c45;
+  --pip-fill: #fff7e7;
+  color-scheme: light;
+  border-radius: 6px;
+}
+[data-view="kaufhaus"] .die { width: 105px; border-radius: 5px; }
+[data-view="kaufhaus"] .result h2 { font-family: Georgia, serif; }
+
+[data-view="marktstand"] .stage {
+  --stage-bg: #fff0df;
+  --stage-glow: #ffd1ae;
+  --text: #48223d;
+  --muted: #644254;
+  --accent: #81394f;
+  --accent-text: #fff5ed;
+  --card: #fff7ee;
+  --border: #bb8e8b;
+  --done: #365040;
+  --die-fill: #ed997c;
+  --die-depth: #bc6952;
+  --pip-fill: #48223d;
+  color-scheme: light;
+  border-radius: 32px;
+}
+[data-view="marktstand"] .die { border-radius: 50%; }
+
+[data-view="kaufhaus"] .stage .result,
+[data-view="kaufhaus"] .stage #poolCount,
+[data-view="marktstand"] .stage .result,
+[data-view="marktstand"] .stage #poolCount { background: #fff7; }
+
+[data-view="smarte-fabrik"] .stage {
+  --stage-bg: #141b3e;
+  --stage-glow: #334b83;
+  --accent: #a5b9ff;
+  --die-fill: #a5b9ff;
+  --die-depth: #596fae;
+  --pip-fill: #17214b;
+}
+[data-view="smarte-fabrik"] .die { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
+[data-view="kreislaufmarkt"] .stage {
+  --stage-bg: #241238;
+  --stage-glow: #57347d;
+  --accent: #79ffe1;
+  --die-fill: #79ffe1;
+  --die-depth: #bd76fc;
+  --pip-fill: #241238;
+  border-radius: 6px;
+}
+[data-view="kreislaufmarkt"] .die { border-radius: 0; }
+[data-view="kreislaufmarkt"] .result h2 { font-family: ui-monospace, monospace; }
